@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Ayesha Umar 💖 My Valentine</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #ff9a9e, #ff4d6d);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+h1 { font-size: 2.6em; margin: 10px; }
+p { max-width: 520px; font-size: 1.15em; line-height: 1.6; }
+
+.buttons {
+  position: relative;
+  width: 320px;
+  height: 180px;
+  margin-top: 30px;
+}
+
+button {
+  font-size: 18px;
+  padding: 12px 32px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  position: absolute;
+  box-shadow: 0 6px 20px rgba(0,0,0,.25);
+}
+
+#yesBtn {
+  background: #2ecc71;
+  left: 30px;
+  top: 80px;
+}
+
+#noBtn {
+  background: #e74c3c;
+  right: 30px;
+  top: 80px;
+}
+
+#tease {
+  margin-top: 15px;
+  font-style: italic;
+  opacity: 0;
+  transition: opacity .4s;
+}
+
+#celebration {
+  display: none;
+  margin-top: 30px;
+}
+
+#celebration img {
+  width: 280px;
+  border-radius: 20px;
+}
+
+#loveNote {
+  display: none;
+  margin-top: 25px;
+  font-size: 1.2em;
+  animation: fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform: translateY(20px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+.heart {
+  position: fixed;
+  top: -20px;
+  font-size: 24px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Ayesha Umar 💕</h1>
+
+<p>
+From the first smile to every shared moment,
+you’ve turned my life into a beautiful love story.
+You are my favorite feeling, my forever person,
+and the reason my heart smiles every day.
+</p>
+
+<h1>Will you be my Valentine? 💘</h1>
+
+<div class="buttons">
+  <button id="yesBtn">YES 💖</button>
+  <button id="noBtn">NO 🙈</button>
+</div>
+
+<div id="tease">Nice try 😜 destiny says YES only</div>
+
+<div id="celebration">
+  <h1>YAAAY!!! 💃🕺💖</h1>
+  <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif">
+</div>
+
+<div id="loveNote">
+  💌 Ayesha, I choose you today, tomorrow,
+  and for every Valentine that follows.
+  Thank you for being my love story.
+  ❤️
+</div>
+
+<!-- Romantic music -->
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const tease = document.getElementById("tease");
+const celebration = document.getElementById("celebration");
+const loveNote = document.getElementById("loveNote");
+const music = document.getElementById("music");
+
+function moveNo() {
+  const x = Math.random() * 240;
+  const y = Math.random() * 140;
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+  tease.style.opacity = 1;
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+yesBtn.addEventListener("click", () => {
+  celebration.style.display = "block";
+  loveNote.style.display = "block";
+  music.play();
+  startHearts();
+});
+
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
